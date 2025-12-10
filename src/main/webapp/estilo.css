@@ -1,0 +1,120 @@
+/* --- 1. CONFIGURACIÓN DEL ENTORNO --- */
+body {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    background-color: #000033;
+    color: white;
+}
+
+/* --- KEYFRAMES PARA EL TÍTULO EXPLOSIVO --- */
+
+@keyframes pulsoExplosivo {
+    0% {
+        color: #FFD700;
+        text-shadow: 0 0 5px #ff8c00, 0 0 10px #ff8c00;
+    }
+    50% {
+        color: #FF4500;
+        text-shadow: 0 0 20px #FF4500, 0 0 40px #FF4500, 0 0 60px #FFA07A;
+    }
+    100% {
+        color: #FFD700;
+        text-shadow: 0 0 5px #ff8c00, 0 0 10px #ff8c00;
+    }
+}
+
+@keyframes chispas {
+    0% { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+    25% { clip-path: polygon(0% 0%, 98% 3%, 100% 97%, 2% 100%); }
+    50% { clip-path: polygon(1% 0%, 100% 0%, 99% 100%, 0% 100%); }
+    75% { clip-path: polygon(0% 2%, 97% 1%, 100% 98%, 3% 99%); }
+    100% { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+}
+
+
+h1 {
+    font-size: 8vw;
+    text-align: center;
+    width: 100%;
+    margin-top: 20px;
+    z-index: 10;
+    position: relative;
+
+    animation:
+        pulsoExplosivo 1.5s ease-in-out infinite alternate,
+        chispas 0.3s steps(1) infinite,
+        flotarSuave 18s linear infinite alternate;
+
+    filter: blur(0.5px);
+    will-change: transform;
+}
+
+h3 {
+    text-align: center;
+    color: #ADD8E6;
+}
+
+/* --- 2. ESTILO BASE DE LAS IMÁGENES --- */
+.flotante {
+    position: absolute;
+    border: 3px solid white;
+    border-radius: 10px;
+    will-change: transform, left, top;
+}
+
+/* --- 3. DEFINICIÓN DE LOS MOVIMIENTOS (Keyframes) --- */
+
+/* Movimiento 1: Flotación diagonal grande */
+@keyframes flotarDiagonalGrande {
+    0% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(10vw, 5vh) scale(1.05); }
+    50% { transform: translate(0, 10vh) scale(1); }
+    75% { transform: translate(-10vw, 5vh) scale(0.95); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Movimiento 2: Flotación pequeña y lenta */
+@keyframes flotarSuave {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(5vw, 3vh) rotate(5deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* --- 4. APLICACIÓN DE POSICIÓN Y ANIMACIÓN --- */
+
+.f1 {
+    top: 10%;
+    left: 10%;
+    animation: flotarDiagonalGrande 15s ease-in-out infinite alternate;
+}
+.f2 {
+    top: 50%;
+    left: 80%;
+    animation: flotarSuave 10s linear infinite alternate;
+}
+.f3 {
+    top: 70%;
+    left: 20%;
+    animation: flotarDiagonalGrande 20s ease-in-out infinite alternate;
+}
+.f4 {
+    top: 30%;
+    left: 55%;
+    width: 300px;
+    height: 200px;
+    animation: flotarSuave 12s linear infinite alternate;
+}
+
+/* --- NUEVA IMAGEN: f5 --- */
+.f5 {
+    top: 80%; /* Abajo */
+    left: 50%; /* En el centro horizontal */
+    width: 300px;
+    height: 200px;
+    /* Usamos flotarDiagonalGrande con una duración diferente para un movimiento único */
+    animation: flotarDiagonalGrande 17s linear infinite alternate;
+}
